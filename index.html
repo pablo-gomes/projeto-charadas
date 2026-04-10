@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENIGMA.EXE — Gerador de Charadas</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="charadas-app">
+
+    <!-- Modal de identificação -->
+    <div id="nome-modal">
+        <h2>IDENTIFICAÇÃO</h2>
+        <p>INSIRA SEU CODINOME PARA O RANKING</p>
+        <input id="nome-input" type="text" maxlength="16" placeholder="SEU NOME..." />
+        <button class="btn-nova" id="btn-iniciar">INICIAR PROTOCOLO</button>
+    </div>
+
+    <!-- Overlay de carregamento -->
+    <div id="loading-overlay">
+        <span class="dots">BUSCANDO ENIGMA</span>
+    </div>
+
+    <!-- Conteúdo principal -->
+    <div class="layer">
+
+        <div class="title-bar">
+            <h1>ENIGMA.EXE</h1>
+            <div class="sub">SISTEMA DE CHARADAS QUÂNTICAS</div>
+        </div>
+
+        <!-- HUD de status -->
+        <div class="hud">
+            <div class="hud-box">
+                <div class="hud-label">PONTOS</div>
+                <div class="hud-value" id="hud-pts">0</div>
+            </div>
+            <div class="hud-box">
+                <div class="hud-label">TEMPO</div>
+                <div class="hud-value" id="hud-timer">20</div>
+            </div>
+            <div class="hud-box">
+                <div class="hud-label">SEQUÊNCIA</div>
+                <div class="hud-value" id="hud-streak">0</div>
+            </div>
+            <div class="hud-box">
+                <div class="hud-label">PROGRESSO</div>
+                <div class="hud-value" id="hud-progresso">0/10</div>
+            </div>
+        </div>
+
+        <!-- Barra de tempo -->
+        <div id="timer-bar-wrap">
+            <div id="timer-bar"></div>
+        </div>
+
+        <!-- Card de charada -->
+        <div class="scene">
+            <div class="card-wrap" id="card-inner">
+                <div class="card-face card-front">
+                    <div class="card-tag">— enigma —</div>
+                    <p class="card-text" id="pergunta">Carregando...</p>
+                    <div class="card-hint">TOQUE PARA REVELAR</div>
+                </div>
+                <div class="card-face card-back">
+                    <div class="card-tag">— resposta —</div>
+                    <p class="card-text" id="resposta"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feedback de acerto/erro -->
+        <div id="feedback-msg"></div>
+
+        <!-- Botões de ação -->
+        <div class="btn-row">
+            <button class="btn-correta" id="btn-acertei">ACERTEI</button>
+            <button class="btn-errada" id="btn-errei">ERREI</button>
+        </div>
+        <div class="btn-row">
+            <button class="btn-nova" id="btn-nova">NOVO ENIGMA</button>
+            <button class="btn-ranking" id="btn-ranking">RANKING</button>
+        </div>
+
+        <!-- Painel de ranking -->
+        <div id="ranking-panel">
+            <div class="section-title">HALL DA FAMA</div>
+            <div id="ranking-lista"></div>
+            <button class="btn-errada btn-full" id="btn-limpar">RESETAR RANKING</button>
+        </div>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
